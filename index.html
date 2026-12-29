@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bwalo — rent, simplified</title>
 <meta name="description" content="Bwalo keeps rent, receipts, repairs and messages in one place for landlords and tenants in Zambia. Download the Android test version.">
-<meta name="theme-color" content="#10160F">
+<meta name="theme-color" content="#17261f">
 
 <!-- What WhatsApp shows when somebody pastes the link. og:image has to be a
      full address; change it if the site moves (docs/hosting-setup.md). -->
@@ -17,78 +17,12 @@
 <!-- Relative on purpose: this page is served from /bwalo/ on GitHub Pages and
      from / on Firebase. -->
 <link rel="icon" href="favicon.png">
-<style>
-  /* docs/design-system.md, kept by hand: the app's palette, two weights,
-     sentence case, one gold button per screen. */
-  :root {
-    color-scheme: dark;
-    --charcoal:#10160F; --surface:#1A231C; --raised:#223026; --border:#2B3A2E;
-    --gold:#D9A441; --on-accent:#17130A; --emerald-fg:#5FD39A;
-    --sand:#E8EDE6; --muted:#93A896;
-  }
-  * { box-sizing:border-box; min-width:0; }
-  html { scroll-behavior:smooth; }
-  body {
-    margin:0; background:var(--charcoal); color:var(--sand);
-    font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased; overflow-x:clip;
-  }
-  .wrap { width:100%; max-width:1080px; margin:0 auto; padding:0 24px; }
-  h1, h2, h3 { font-weight:500; line-height:1.15; margin:0; text-wrap:balance; }
-  h1 { font-size:clamp(36px,6vw,52px); letter-spacing:-0.8px; }
-  h2 { font-size:clamp(26px,4vw,32px); letter-spacing:-0.4px; }
-  h3 { font-size:18px; line-height:1.35; }
-  p { margin:0; }
-  a { color:var(--emerald-fg); text-underline-offset:3px; }
-  a:focus-visible { outline:2px solid var(--emerald-fg); outline-offset:3px; border-radius:8px; }
-  .muted { color:var(--muted); }
-
-  header { position:relative; background:linear-gradient(#17261f,#2c4334 62%,#5b5a38); }
-  nav { display:flex; align-items:center; gap:12px; padding:20px 0; }
-  nav svg { width:40px; height:40px; flex:none; }
-  nav b { font-weight:500; font-size:18px; margin-right:auto; }
-  nav a { color:var(--sand); text-decoration:none; padding:10px 0; }
-  .hero { padding:clamp(28px,6vw,64px) 0 0; }
-  .hero > p { font-size:18px; max-width:46ch; margin:16px 0 26px; }
-  .cta {
-    display:inline-block; text-decoration:none; background:var(--gold);
-    color:var(--on-accent); font-weight:500; font-size:17px;
-    padding:15px 28px; border-radius:8px;
-  }
-  .cta:active { background:#B7862E; }
-  .hero .meta { font-size:14px; color:#c3d0c3; margin:14px 0 0; }
-  .scene { display:block; width:100%; height:clamp(230px,34vw,400px); margin-top:8px; }
-
-  section { padding:clamp(48px,7vw,84px) 0; }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:24px 64px; }
-  .two ul { list-style:none; margin:20px 0 0; padding:0; }
-  .two li { padding:14px 0; border-top:1px solid var(--border); }
-  .install { background:var(--surface); }
-  ol { list-style:none; counter-reset:s; margin:32px 0 0; padding:0;
-       display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
-  ol li { counter-increment:s; }
-  ol li::before {
-    content:counter(s); display:grid; place-items:center; width:40px; height:40px;
-    border-radius:12px; background:var(--raised); color:var(--emerald-fg);
-    font-size:18px; font-weight:500; margin-bottom:14px;
-  }
-  ol p { margin-top:6px; color:var(--muted); }
-  .older { margin-top:36px; padding-top:20px; border-top:1px solid var(--border); max-width:68ch; }
-  .know { display:grid; grid-template-columns:1fr 1fr; gap:28px 64px; margin-top:28px; }
-  .know p { margin-top:6px; color:var(--muted); }
-  footer { border-top:1px solid var(--border); padding:28px 0 48px; color:var(--muted); font-size:14px; }
-
-  @media (max-width:720px) {
-    .two, .know, ol { grid-template-columns:1fr; }
-    ol li { display:grid; grid-template-columns:40px 1fr; gap:16px; }
-    .cta { display:block; text-align:center; }
-  }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-</style>
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('go');</script>
 </head>
 <body>
 
-<header>
+<header class="hero" data-scene="hero">
   <div class="wrap">
     <nav>
       <svg viewBox="0 0 1024 1024" aria-hidden="true">
@@ -102,22 +36,25 @@
         </g>
       </svg>
       <b>Bwalo</b>
+      <a href="#look">The app</a>
       <a href="#install">How to install</a>
+      <a href="#share">Share</a>
     </nav>
-    <div class="hero">
+    <div class="pitch">
       <h1>Rent, simplified.</h1>
       <p>Bwalo keeps rent, receipts, repairs and messages in one place, for landlords and tenants in Zambia.</p>
-      <a class="cta" id="get" href="https://github.com/Maakas-117/bwalo/releases/latest/download/bwalo.apk">Download for Android</a>
+      <a class="cta" href="https://github.com/Maakas-117/bwalo/releases/latest/download/bwalo.apk">Download for Android</a>
       <p class="meta" id="meta">Free test version, about 30 MB</p>
     </div>
   </div>
-
-  <!-- A bwalo: the shared yard between the houses, at dusk. -->
-  <svg class="scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Neighbours sitting together in the yard between a house and a small block of flats at dusk">
-    <circle cx="1196" cy="150" r="46" fill="#f0c574"/>
+  <div class="yard">
+    <svg class="l-sun" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1196" cy="150" r="46" fill="#f0c574"/></svg>
+    <svg class="l-hills" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 236C180 170 330 214 500 196S820 226 1000 190 1290 160 1440 206V400H0Z" fill="#3d5140"/>
     <path d="M0 268C220 226 420 264 640 244S1130 262 1440 236V400H0Z" fill="#2b3f31"/>
-    <!-- house -->
+    </svg>
+    <div class="phone hero-phone"><div class="screen"><img src="shots/home-dark.webp" width="824" height="1784" alt="The Bwalo home screen: the month’s rent, what needs attention, and the properties" decoding="async"></div></div>
+    <svg class="l-homes" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><!-- house -->
     <path d="M386 206h190v118H386z" fill="#a8693f"/><path d="M386 206h62v118h-62z" fill="#8a5232"/>
     <path d="M364 210 420 146H546L600 210Z" fill="#5d3323"/><path d="M420 146H546l8 10H412Z" fill="#7d4a30"/>
     <path d="M470 252h36v72h-36z" fill="#3a2219"/><path d="M526 240h32v32h-32zM404 240h30v32h-30z" fill="#f4cf82"/>
@@ -129,7 +66,8 @@
     <path d="M922 172h34v36h-34zM1040 260h28v34h-28z" fill="#4c5647"/>
     <path d="M880 256h34v68h-34z" fill="#4a3a28"/>
     <path d="M856 216h232M856 224h232" stroke="#6a5a40" stroke-width="2"/>
-    <!-- yard -->
+    </svg>
+    <svg class="l-ground" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Neighbours sitting together in the yard between a house and a small block of flats at dusk"><!-- yard -->
     <path d="M0 330C300 306 520 316 720 316S1160 306 1440 330V400H0Z" fill="#7b5a38"/>
     <ellipse cx="716" cy="358" rx="290" ry="30" fill="#93704a"/>
     <path d="M0 330C150 318 280 316 380 317 330 345 250 372 170 400H0ZM1440 330C1300 318 1190 314 1100 315 1160 346 1220 372 1290 400H1440Z" fill="#26382b"/>
@@ -146,85 +84,217 @@
     <path d="M822 340v-20q0-11-12-11t-12 11v12l-14 4v22h7v-16l31 2Z" fill="#c25b3f"/>
     <path d="M850 366v-30q0-9 8-9t8 9v30h-6v-15h-4v15Z" fill="#5fb58a"/>
   </svg>
+  </div>
 </header>
 
 <main>
-  <section>
-    <div class="wrap two">
-      <div>
-        <h2>For landlords</h2>
-        <ul>
-          <li>See who has paid this month and who is behind.</li>
-          <li>Record rent in Kwacha, including cash, and share a receipt.</li>
-          <li>Keep houses, flats, boarding rooms and shops in one list.</li>
-          <li>Follow repairs from the first report until they are fixed.</li>
-          <li>Advertise an empty unit to people looking for a place.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>For tenants</h2>
-        <ul>
-          <li>Know what you owe and the day it is due.</li>
-          <li>Keep your own copy of every payment recorded.</li>
-          <li>Report a problem with photos and see what happens to it.</li>
-          <li>Message your landlord without losing the thread.</li>
-          <li>Look for your next place. Tenants never pay for Bwalo.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="install" id="install">
-    <div class="wrap">
-      <h2>How to install it</h2>
-      <ol>
-        <li><div><h3>Download the file</h3><p>Tap Download for Android at the top of this page. Use wifi if you can.</p></div></li>
-        <li><div><h3>Allow the install</h3><p>Open the file. If Android says it can't install from this source, tap Settings and turn on Allow from this source.</p></div></li>
-        <li><div><h3>Tap Install</h3><p>Go back and tap Install. You can turn that permission off again afterwards.</p></div></li>
+<section class="month" data-scene="month" style="--len:6.5">
+  <div class="pin">
+    <div class="dawn" aria-hidden="true"></div>
+    <div class="say">
+      <h2>One yard, one month</h2>
+      <ol class="beats">
+        <li>It is rent day at Jacaranda Court. Nobody has paid yet.</li>
+        <li>Mary in Flat 1 is always first.</li>
+        <li>Peter next door pays for the house.</li>
+        <li>Grace in Flat 3. You stop keeping count in your head.</li>
+        <li>Joseph in Flat 2, in cash, at the gate.</li>
+        <li>Kelvin in Flat 4. Every payment is written down with a date.</li>
+        <li>Flat 5 is late, and Bwalo says so by name. Flat 6 is empty.</li>
       </ol>
-      <div class="older">
-        <p>If Android says the app isn't compatible with your phone, get the
-        <a href="https://github.com/Maakas-117/bwalo/releases/latest/download/bwalo-older-phones.apk">version for older phones</a> instead.</p>
-        <p class="muted" style="margin-top:12px">To update later, come back here, download again and install over the top. Your account and records stay.</p>
-      </div>
+      <p class="tally"><b id="tally">K21,900</b> of K24,700</p>
     </div>
-  </section>
+    <svg class="court" viewBox="0 0 860 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A block of six flats and the house next door at night. Windows light up as rent comes in; Flat 5 and the empty Flat 6 stay dark.">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd77f" stop-opacity=".5"/><stop offset="1" stop-color="#ffd77f" stop-opacity="0"/></radialGradient></defs>
+<path d="M92 50h428v510H92z" fill="#b9a47b"/><path d="M520 50h34v510h-34z" fill="#85734f"/><path d="M76 34h494v20H76z" fill="#5a4c36"/>
+<path d="M92 214h428v8H92zM92 364h428v8H92z" fill="#93805a"/>
+<rect x="144" y="90" width="122" height="96" rx="3" fill="#6d5a3d"/><rect x="150" y="96" width="110" height="84" fill="#26302b"/><g class="lit" data-home="u5"><rect x="104" y="56" width="202" height="170" fill="url(#glow)"/><rect x="150" y="96" width="110" height="84" fill="#f8d88c"/><path d="M150 96h22q-4 44-14 84h-8zM260 96h-22q4 44 14 84h8z" fill="#c9803a" opacity=".75"/><g fill="#7a4a24"><circle cx="205" cy="138" r="10"/><path d="M187 180q0-30 18-30t18 30z"/></g></g><path d="M203.5 96h3v84h-3z" fill="#6d5a3d"/><path d="M138 186h134v7H138z" fill="#8a7450"/><text x="205" y="213" text-anchor="middle" fill="#3a3323" font-size="17">Flat 5</text><rect x="344" y="90" width="122" height="96" rx="3" fill="#6d5a3d"/><rect x="350" y="96" width="110" height="84" fill="#26302b"/><g class="lit" data-home="u6"><rect x="304" y="56" width="202" height="170" fill="url(#glow)"/><rect x="350" y="96" width="110" height="84" fill="#f8d88c"/><g fill="#7a4a24"></g></g><path d="M403.5 96h3v84h-3z" fill="#6d5a3d"/><path d="M338 186h134v7H338z" fill="#8a7450"/><text x="405" y="213" text-anchor="middle" fill="#3a3323" font-size="17">Flat 6</text><rect x="144" y="240" width="122" height="96" rx="3" fill="#6d5a3d"/><rect x="150" y="246" width="110" height="84" fill="#26302b"/><g class="lit" data-home="u3"><rect x="104" y="206" width="202" height="170" fill="url(#glow)"/><rect x="150" y="246" width="110" height="84" fill="#f8d88c"/><path d="M150 246h22q-4 44-14 84h-8zM260 246h-22q4 44 14 84h8z" fill="#c9803a" opacity=".75"/><g fill="#7a4a24"><path d="M186 330v-16h38v16zM205 314q-22-10-16-34 16 6 16 34 0-34 18-40 6 26-18 40z"/></g></g><path d="M203.5 246h3v84h-3z" fill="#6d5a3d"/><path d="M138 336h134v7H138z" fill="#8a7450"/><text x="205" y="363" text-anchor="middle" fill="#3a3323" font-size="17">Flat 3</text><rect x="344" y="240" width="122" height="96" rx="3" fill="#6d5a3d"/><rect x="350" y="246" width="110" height="84" fill="#26302b"/><g class="lit" data-home="u4"><rect x="304" y="206" width="202" height="170" fill="url(#glow)"/><rect x="350" y="246" width="110" height="84" fill="#f8d88c"/><path d="M350 246h22q-4 44-14 84h-8zM460 246h-22q4 44 14 84h8z" fill="#c9803a" opacity=".75"/><g fill="#7a4a24"><path d="M404 246h3v22h-3zM388 286q4-20 17.500-20t17.500 20z"/></g></g><path d="M403.5 246h3v84h-3z" fill="#6d5a3d"/><path d="M338 336h134v7H338z" fill="#8a7450"/><text x="405" y="363" text-anchor="middle" fill="#3a3323" font-size="17">Flat 4</text><rect x="144" y="390" width="122" height="96" rx="3" fill="#6d5a3d"/><rect x="150" y="396" width="110" height="84" fill="#26302b"/><g class="lit" data-home="u1"><rect x="104" y="356" width="202" height="170" fill="url(#glow)"/><rect x="150" y="396" width="110" height="84" fill="#f8d88c"/><path d="M150 396h22q-4 44-14 84h-8zM260 396h-22q4 44 14 84h8z" fill="#c9803a" opacity=".75"/><g fill="#7a4a24"><circle cx="212" cy="436" r="11"/><path d="M192 480q0-32 20-32t20 32z"/></g></g><path d="M203.5 396h3v84h-3z" fill="#6d5a3d"/><path d="M138 486h134v7H138z" fill="#8a7450"/><text x="205" y="513" text-anchor="middle" fill="#3a3323" font-size="17">Flat 1</text><rect x="344" y="390" width="122" height="96" rx="3" fill="#6d5a3d"/><rect x="350" y="396" width="110" height="84" fill="#26302b"/><g class="lit" data-home="u2"><rect x="304" y="356" width="202" height="170" fill="url(#glow)"/><rect x="350" y="396" width="110" height="84" fill="#f8d88c"/><path d="M350 396h22q-4 44-14 84h-8zM460 396h-22q4 44 14 84h8z" fill="#c9803a" opacity=".75"/><g fill="#7a4a24"><circle cx="395" cy="440" r="10"/><path d="M377 480q0-28 18-28t18 28z"/><circle cx="424" cy="454" r="8"/><path d="M411 480q0-17 13-17t13 17z"/></g></g><path d="M403.5 396h3v84h-3z" fill="#6d5a3d"/><path d="M338 486h134v7H338z" fill="#8a7450"/><text x="405" y="513" text-anchor="middle" fill="#3a3323" font-size="17">Flat 2</text>
+<path d="M284 440h44v120h-44z" fill="#4a3a28"/><circle cx="320" cy="504" r="3" fill="#d9a441"/>
+<path d="M600 420h214v140H600z" fill="#a8693f"/><path d="M576 426 640 344h132l66 82z" fill="#5d3323"/>
+<path d="M632 466h40v94h-40z" fill="#3a2219"/><rect x="708" y="462" width="76" height="54" fill="#26302b"/>
+<g class="lit" data-home="u7"><rect x="664" y="424" width="164" height="130" fill="url(#glow)"/><rect x="708" y="462" width="76" height="54" fill="#f8d88c"/><path d="M724 516v-12h44v12z" fill="#7a4a24"/></g>
+<path d="M744.500 462h3v54h-3z" fill="#5d3323"/><path d="M0 560h860v40H0z" fill="#2a2418"/><path d="M0 556q430-14 860 0v10H0z" fill="#4d3b24"/>
+</svg>
+    <div class="phone "><div class="screen"><img src="shots/month-0-dark.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/month-1-dark.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/month-2-dark.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/month-3-dark.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/month-4-dark.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/month-5-dark.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/late-dark.webp" width="824" height="1784" alt="The landlord dashboard: K21,900 of K24,700 collected, and Flat 5 listed under Needs attention" class='rest on' loading="lazy" decoding="async"></div></div>
+  </div>
+</section>
 
-  <section>
+<section class="pay day" data-scene="pay" style="--len:5">
+  <div class="pin">
+    <div class="say">
+      <h2>Cash, agreed by both sides</h2>
+      <ol class="beats">
+        <li>Natasha rents Flat 5. Her phone shows what she owes and since when.</li>
+        <li>She pays Chanda in cash and writes it down on the spot.</li>
+        <li>Chanda is asked to confirm it, or dispute it.</li>
+        <li>Both phones now say the same thing, and there is a receipt.</li>
+      </ol>
+    </div>
+    <div class="duo">
+      <figure><div class="phone "><div class="screen"><img src="shots/tenant-owes.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/tenant-record.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/tenant-waiting.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/tenant-paid.webp" width="824" height="1784" alt="Natasha’s phone: you’re all paid up" class='rest on' loading="lazy" decoding="async"></div></div><figcaption>Natasha, tenant</figcaption></figure>
+      <figure><div class="phone "><div class="screen"><img src="shots/late.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/landlord-confirm.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/month-6.webp" width="824" height="1784" alt="Chanda’s phone: all K24,700 collected this month" class='rest on' loading="lazy" decoding="async"></div></div><figcaption>Chanda, landlord</figcaption></figure>
+      <span class="note" aria-hidden="true">K2,800</span>
+      <img class="receipt" src="shots/receipt.webp" width="758" height="760" loading="lazy" alt="A Bwalo rent receipt for K2,800 from Natasha Zulu, confirmed by both landlord and tenant">
+    </div>
+  </div>
+</section>
+
+<section class="fix day" data-scene="fix" style="--len:5">
+  <div class="pin">
+    <div class="say">
+      <h2>A leak, from bucket to fixed</h2>
+      <ol class="beats line">
+        <li>Grace in Flat 3 finds water under the sink. She takes a photo and reports it.</li>
+        <li>Chanda sees it with the flat, the photo and how urgent it is.</li>
+        <li>A plumber is on the way. Grace can see that without asking.</li>
+        <li>Fixed, with the date on record.</li>
+      </ol>
+    </div>
+    <img class="leak" src="shots/leak.webp" width="500" height="375" loading="lazy" alt="A leaking valve on an old pipe">
+    <div class="phone "><div class="screen"><img src="shots/report.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/issue-open.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/issue-inProgress.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"><img src="shots/issue-resolved.webp" width="824" height="1784" alt="The repair in Bwalo, marked resolved, with the photo and dates" class='rest on' loading="lazy" decoding="async"></div></div>
+  </div>
+</section>
+
+<section class="let" data-scene="let" style="--len:4.5">
+  <div class="pin">
+    <div class="say">
+      <h2>Flat 6 finds somebody</h2>
+      <ol class="beats">
+        <li>An empty flat earns nothing. Take a few photos of it.</li>
+        <li>Advertise it from the same app, with the rent and the area.</li>
+        <li>People looking for a place find it, and ask you in Bwalo.</li>
+      </ol>
+    </div>
+    <div class="rooms" aria-hidden="true">
+      <img src="shots/room-1.webp" width="1024" height="683" alt="" loading="lazy">
+      <img src="shots/room-2.webp" width="1024" height="683" alt="" loading="lazy">
+      <img src="shots/room-3.webp" width="1024" height="683" alt="" loading="lazy">
+    </div>
+    <div class="phone "><div class="screen"><img src="shots/listing.webp" width="824" height="1784" alt="The advert for Flat 6 in Bwalo: photos, K2,800 a month, Chilenje South" class='rest on' loading="lazy" decoding="async"><img src="shots/browse.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"></div></div>
+  </div>
+</section>
+
+<section class="signal day" id="signal">
+  <div class="wrap">
+    <div>
+      <h2>No signal at the plot? Carry on.</h2>
+      <p>Bwalo keeps what you last saw on the phone, and holds on to what you write until the network comes back. Try it.</p>
+      <button class="switch" id="net" role="switch" aria-checked="true"><i></i><span>Signal is on</span></button>
+      <p class="after" id="netSay" aria-live="polite">Natasha’s payment has reached Chanda, who still has to confirm it.</p>
+    </div>
+    <div class="phone crop"><div class="screen"><img src="shots/tenant-waiting.webp" width="824" height="1784" alt="Natasha’s home screen" class='on' loading="lazy" decoding="async"><img src="shots/offline.webp" width="824" height="1784" alt="" loading="lazy" decoding="async"></div></div>
+  </div>
+</section>
+
+<section class="look day" id="look">
+  <div class="wrap">
+    <h2>Look around</h2>
+    <p class="lead">These are the app’s own screens with made-up people in them. Pick one, then scroll inside the phone.</p>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Whose phone"><button data-side="landlord" aria-pressed="true">Landlord</button><button data-side="tenant" aria-pressed="false">Tenant</button></div>
+      <button class="switch small" id="dark" role="switch" aria-checked="false"><i></i><span>Dark mode</span></button>
+    </div>
+    <div class="tour">
+      <div class="list" id="list"></div>
+      <div class="phone"><div class="screen scroll" id="peek" tabindex="0" role="region" aria-label="App screen, scrolls"><img src="shots/home.webp" width="824" height="2300" alt="Landlord home" loading="lazy" id="peekImg"></div></div>
+      <div class="about"><h3 id="peekName">Home</h3><p id="peekSay">What came in this month, what still needs you, and every property.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="night" data-scene="night">
+  <div class="wrap">
+    <h2>A bwalo is the yard everyone shares</h2>
+    <p>It is where neighbours sit in the evening and things get settled. That is the idea of the app: one place both sides can see.</p>
+    <a class="cta" href="https://github.com/Maakas-117/bwalo/releases/latest/download/bwalo.apk">Download for Android</a>
+  </div>
+  <div class="yard">
+    <svg class="l-stars" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff"><circle cx="0" cy="0" r="1.0" opacity="0.35"/><circle cx="277" cy="83" r="1.5" opacity="0.50"/><circle cx="554" cy="166" r="2.0" opacity="0.65"/><circle cx="831" cy="59" r="1.0" opacity="0.80"/><circle cx="1108" cy="142" r="1.5" opacity="0.35"/><circle cx="1385" cy="35" r="2.0" opacity="0.50"/><circle cx="222" cy="118" r="1.0" opacity="0.65"/><circle cx="499" cy="11" r="1.5" opacity="0.80"/><circle cx="776" cy="94" r="2.0" opacity="0.35"/><circle cx="1053" cy="177" r="1.0" opacity="0.50"/><circle cx="1330" cy="70" r="1.5" opacity="0.65"/><circle cx="167" cy="153" r="2.0" opacity="0.80"/><circle cx="444" cy="46" r="1.0" opacity="0.35"/><circle cx="721" cy="129" r="1.5" opacity="0.50"/><circle cx="998" cy="22" r="2.0" opacity="0.65"/><circle cx="1275" cy="105" r="1.0" opacity="0.80"/><circle cx="112" cy="188" r="1.5" opacity="0.35"/><circle cx="389" cy="81" r="2.0" opacity="0.50"/><circle cx="666" cy="164" r="1.0" opacity="0.65"/><circle cx="943" cy="57" r="1.5" opacity="0.80"/><circle cx="1220" cy="140" r="2.0" opacity="0.35"/><circle cx="57" cy="33" r="1.0" opacity="0.50"/><circle cx="334" cy="116" r="1.5" opacity="0.65"/><circle cx="611" cy="9" r="2.0" opacity="0.80"/><circle cx="888" cy="92" r="1.0" opacity="0.35"/><circle cx="1165" cy="175" r="1.5" opacity="0.50"/><circle cx="2" cy="68" r="2.0" opacity="0.65"/><circle cx="279" cy="151" r="1.0" opacity="0.80"/><circle cx="556" cy="44" r="1.5" opacity="0.35"/><circle cx="833" cy="127" r="2.0" opacity="0.50"/><circle cx="1110" cy="20" r="1.0" opacity="0.65"/><circle cx="1387" cy="103" r="1.5" opacity="0.80"/><circle cx="224" cy="186" r="2.0" opacity="0.35"/><circle cx="501" cy="79" r="1.0" opacity="0.50"/><circle cx="778" cy="162" r="1.5" opacity="0.65"/><circle cx="1055" cy="55" r="2.0" opacity="0.80"/><circle cx="1332" cy="138" r="1.0" opacity="0.35"/><circle cx="169" cy="31" r="1.5" opacity="0.50"/><circle cx="446" cy="114" r="2.0" opacity="0.65"/><circle cx="723" cy="7" r="1.0" opacity="0.80"/><circle cx="1000" cy="90" r="1.5" opacity="0.35"/><circle cx="1277" cy="173" r="2.0" opacity="0.50"/><circle cx="114" cy="66" r="1.0" opacity="0.65"/><circle cx="391" cy="149" r="1.5" opacity="0.80"/><circle cx="668" cy="42" r="2.0" opacity="0.35"/><circle cx="945" cy="125" r="1.0" opacity="0.50"/></g><circle cx="250" cy="70" r="26" fill="#f1ead2"/></svg>
+    <svg class="l-hills" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 236C180 170 330 214 500 196S820 226 1000 190 1290 160 1440 206V400H0Z" fill="#3d5140"/>
+    <path d="M0 268C220 226 420 264 640 244S1130 262 1440 236V400H0Z" fill="#2b3f31"/>
+    </svg>
+    <svg class="l-homes" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><!-- house -->
+    <path d="M386 206h190v118H386z" fill="#a8693f"/><path d="M386 206h62v118h-62z" fill="#8a5232"/>
+    <path d="M364 210 420 146H546L600 210Z" fill="#5d3323"/><path d="M420 146H546l8 10H412Z" fill="#7d4a30"/>
+    <path d="M470 252h36v72h-36z" fill="#3a2219"/><path d="M526 240h32v32h-32zM404 240h30v32h-30z" fill="#f4cf82"/>
+    <path d="M541 240v32M419 240v32" stroke="#5d3323" stroke-width="3"/>
+    <!-- flats -->
+    <path d="M856 148h232v176H856z" fill="#c9b48a"/><path d="M1018 148h70v176h-70z" fill="#a08c66"/>
+    <path d="M844 138h256v14H844z" fill="#6a5a40"/><path d="M856 232h232v8H856z" fill="#6a5a40"/>
+    <path d="M876 172h34v36h-34zM968 172h34v36h-34zM968 260h34v34h-34zM1040 172h28v36h-28z" fill="#f7d68e"/>
+    <path d="M922 172h34v36h-34zM1040 260h28v34h-28z" fill="#f7d68e"/>
+    <path d="M880 256h34v68h-34z" fill="#4a3a28"/>
+    <path d="M856 216h232M856 224h232" stroke="#6a5a40" stroke-width="2"/>
+    </svg>
+    <svg class="l-ground" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><!-- yard -->
+    <path d="M0 330C300 306 520 316 720 316S1160 306 1440 330V400H0Z" fill="#7b5a38"/>
+    <ellipse cx="716" cy="358" rx="290" ry="30" fill="#93704a"/>
+    <path d="M0 330C150 318 280 316 380 317 330 345 250 372 170 400H0ZM1440 330C1300 318 1190 314 1100 315 1160 346 1220 372 1290 400H1440Z" fill="#26382b"/>
+    <!-- tree -->
+    <ellipse cx="722" cy="340" rx="104" ry="9" fill="#5f4429"/>
+    <path d="M708 338C716 290 706 256 690 226l14-6 16 34 22-42 12 8c-22 40-24 74-16 118Z" fill="#4b3323"/>
+    <path d="M592 208c-14-34 18-58 46-54 10-38 66-52 94-26 30-22 78-6 82 28 34-2 52 34 32 56-34 20-222 22-254-4Z" fill="#2f6b49"/>
+    <path d="M638 154c10-38 66-52 94-26 30-22 78-6 82 28 6 0 12 1 17 3-40 18-150 20-193-5Z" fill="#459064"/>
+    <!-- people, on a bench and stools -->
+    <path d="M592 338h72v7h-72zM600 345h6v13h-6zM650 345h6v13h-6zM796 340h30v7h-30zM800 347h5v12h-5zM817 347h5v12h-5z" fill="#3a2719"/>
+    <g fill="#3a2219"><circle cx="612" cy="296" r="9.500"/><circle cx="644" cy="298" r="9.500"/><circle cx="810" cy="298" r="9.500"/><circle cx="858" cy="318" r="7"/></g>
+    <path d="M600 338v-20q0-11 12-11t12 11v12l14 4v22h-7v-16l-31 2Z" fill="#d9a441"/>
+    <path d="M632 338v-19q0-10 12-10t12 10v19l8 3v17h-7v-14l-25 0Z" fill="#dfe6dc"/>
+    <path d="M822 340v-20q0-11-12-11t-12 11v12l-14 4v22h7v-16l31 2Z" fill="#c25b3f"/>
+    <path d="M850 366v-30q0-9 8-9t8 9v30h-6v-15h-4v15Z" fill="#5fb58a"/>
+  </svg>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>How to install it</h2>
+    <ol class="steps">
+      <li><div><h3>Download the file</h3><p>Tap Download for Android. Use wifi if you can.</p></div></li>
+      <li><div><h3>Allow the install</h3><p>Open the file. If Android says it can't install from this source, tap Settings and turn on Allow from this source.</p></div></li>
+      <li><div><h3>Tap Install</h3><p>Go back and tap Install. You can turn that permission off again afterwards.</p></div></li>
+    </ol>
+    <div class="older">
+      <p>If Android says the app isn't compatible with your phone, get the
+      <a href="https://github.com/Maakas-117/bwalo/releases/latest/download/bwalo-older-phones.apk">version for older phones</a> instead.</p>
+      <p class="muted">To update later, come back here, download again and install over the top. Your account and records stay.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Before you start</h2>
+    <div class="know">
+      <div><h3>This is a test version</h3><p>It changes often and something may break. Don't keep anything in it that you would be upset to lose.</p></div>
+      <div><h3>Bwalo doesn't move rent money</h3><p>Pay rent the way you do now, in cash or by mobile money. Bwalo keeps the record, so keep your payment SMS too.</p></div>
+      <div><h3>Tenants never pay for Bwalo</h3><p>Seeing your rent, keeping your receipts, reporting a problem and looking for a place are free for tenants.</p></div>
+      <div><h3>Android only</h3><p>It needs Android 7 or newer. There is no iPhone version yet.</p></div>
+      <div><h3>Something wrong?</h3><p>In the app, open Settings and tap Report a problem. Telling us where you got stuck helps most.</p></div>
+    </div>
+  </div>
+</section>
+
+  <section class="share" id="share">
     <div class="wrap">
-      <h2>Before you start</h2>
-      <div class="know">
-        <div><h3>This is a test version</h3><p>It changes often and something may break. Don't keep anything in it that you would be upset to lose.</p></div>
-        <div><h3>Bwalo doesn't move rent money</h3><p>Pay rent the way you do now, in cash or by mobile money. Bwalo keeps the record, so keep your payment SMS too.</p></div>
-        <div><h3>Android only</h3><p>It needs Android 7 or newer. There is no iPhone version yet.</p></div>
-        <div><h3>Something wrong?</h3><p>In the app, open Settings and tap Report a problem. Telling us where you got stuck helps most.</p></div>
+      <div>
+        <h2>Share Bwalo</h2>
+        <p>With someone? Ask them to point their phone's camera at this code. It opens this page on their phone.</p>
+        <p>maakas-117.github.io/bwalo</p>
       </div>
+      <!-- The same drawing the app shows (share_app_sheet.dart). If the site
+           moves, test/share_qr_test.dart fails until this is redrawn. -->
+      <div class="qr"><svg viewBox="0 0 240 240" shape-rendering="crispEdges" role="img" aria-label="QR code for the Bwalo download page"><path d="M 0.00000 0.00000 h 57.93103 v 8.27586 h -57.93103 z M 99.31034 0.00000 h 8.27586 v 8.27586 h -8.27586 z M 115.86207 0.00000 h 8.27586 v 8.27586 h -8.27586 z M 140.68966 0.00000 h 24.82759 v 8.27586 h -24.82759 z M 182.06897 0.00000 h 57.93103 v 8.27586 h -57.93103 z M 0.00000 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 49.65517 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 66.20690 8.27586 h 16.55172 v 8.27586 h -16.55172 z M 91.03448 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 107.58621 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 140.68966 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 157.24138 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 231.72414 8.27586 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 16.55172 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 16.55172 h 24.82759 v 8.27586 h -24.82759 z M 49.65517 16.55172 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 16.55172 h 16.55172 v 8.27586 h -16.55172 z M 124.13793 16.55172 h 8.27586 v 8.27586 h -8.27586 z M 148.96552 16.55172 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 16.55172 h 8.27586 v 8.27586 h -8.27586 z M 198.62069 16.55172 h 24.82759 v 8.27586 h -24.82759 z M 231.72414 16.55172 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 24.82759 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 24.82759 h 24.82759 v 8.27586 h -24.82759 z M 49.65517 24.82759 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 24.82759 h 33.10345 v 8.27586 h -33.10345 z M 148.96552 24.82759 h 24.82759 v 8.27586 h -24.82759 z M 182.06897 24.82759 h 8.27586 v 8.27586 h -8.27586 z M 198.62069 24.82759 h 24.82759 v 8.27586 h -24.82759 z M 231.72414 24.82759 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 33.10345 h 24.82759 v 8.27586 h -24.82759 z M 49.65517 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 66.20690 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 107.58621 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 157.24138 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 198.62069 33.10345 h 24.82759 v 8.27586 h -24.82759 z M 231.72414 33.10345 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 41.37931 h 8.27586 v 8.27586 h -8.27586 z M 49.65517 41.37931 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 41.37931 h 24.82759 v 8.27586 h -24.82759 z M 115.86207 41.37931 h 57.93103 v 8.27586 h -57.93103 z M 182.06897 41.37931 h 8.27586 v 8.27586 h -8.27586 z M 231.72414 41.37931 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 49.65517 h 57.93103 v 8.27586 h -57.93103 z M 66.20690 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 99.31034 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 115.86207 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 148.96552 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 165.51724 49.65517 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 49.65517 h 57.93103 v 8.27586 h -57.93103 z M 74.48276 57.93103 h 8.27586 v 8.27586 h -8.27586 z M 91.03448 57.93103 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 57.93103 h 33.10345 v 8.27586 h -33.10345 z M 0.00000 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 33.10345 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 49.65517 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 74.48276 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 124.13793 66.20690 h 24.82759 v 8.27586 h -24.82759 z M 157.24138 66.20690 h 16.55172 v 8.27586 h -16.55172 z M 198.62069 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 223.44828 66.20690 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 74.48276 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 74.48276 h 8.27586 v 8.27586 h -8.27586 z M 33.10345 74.48276 h 16.55172 v 8.27586 h -16.55172 z M 74.48276 74.48276 h 16.55172 v 8.27586 h -16.55172 z M 99.31034 74.48276 h 16.55172 v 8.27586 h -16.55172 z M 140.68966 74.48276 h 8.27586 v 8.27586 h -8.27586 z M 165.51724 74.48276 h 24.82759 v 8.27586 h -24.82759 z M 206.89655 74.48276 h 8.27586 v 8.27586 h -8.27586 z M 231.72414 74.48276 h 8.27586 v 8.27586 h -8.27586 z M 8.27586 82.75862 h 16.55172 v 8.27586 h -16.55172 z M 49.65517 82.75862 h 8.27586 v 8.27586 h -8.27586 z M 115.86207 82.75862 h 8.27586 v 8.27586 h -8.27586 z M 140.68966 82.75862 h 16.55172 v 8.27586 h -16.55172 z M 182.06897 82.75862 h 16.55172 v 8.27586 h -16.55172 z M 215.17241 82.75862 h 24.82759 v 8.27586 h -24.82759 z M 0.00000 91.03448 h 16.55172 v 8.27586 h -16.55172 z M 33.10345 91.03448 h 16.55172 v 8.27586 h -16.55172 z M 57.93103 91.03448 h 8.27586 v 8.27586 h -8.27586 z M 74.48276 91.03448 h 24.82759 v 8.27586 h -24.82759 z M 107.58621 91.03448 h 16.55172 v 8.27586 h -16.55172 z M 132.41379 91.03448 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 91.03448 h 8.27586 v 8.27586 h -8.27586 z M 190.34483 91.03448 h 16.55172 v 8.27586 h -16.55172 z M 223.44828 91.03448 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 99.31034 h 8.27586 v 8.27586 h -8.27586 z M 33.10345 99.31034 h 8.27586 v 8.27586 h -8.27586 z M 49.65517 99.31034 h 8.27586 v 8.27586 h -8.27586 z M 66.20690 99.31034 h 16.55172 v 8.27586 h -16.55172 z M 91.03448 99.31034 h 16.55172 v 8.27586 h -16.55172 z M 115.86207 99.31034 h 41.37931 v 8.27586 h -41.37931 z M 165.51724 99.31034 h 24.82759 v 8.27586 h -24.82759 z M 206.89655 99.31034 h 8.27586 v 8.27586 h -8.27586 z M 223.44828 99.31034 h 16.55172 v 8.27586 h -16.55172 z M 8.27586 107.58621 h 16.55172 v 8.27586 h -16.55172 z M 57.93103 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 91.03448 107.58621 h 16.55172 v 8.27586 h -16.55172 z M 115.86207 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 165.51724 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 206.89655 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 231.72414 107.58621 h 8.27586 v 8.27586 h -8.27586 z M 24.82759 115.86207 h 16.55172 v 8.27586 h -16.55172 z M 49.65517 115.86207 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 115.86207 h 33.10345 v 8.27586 h -33.10345 z M 132.41379 115.86207 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 115.86207 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 115.86207 h 33.10345 v 8.27586 h -33.10345 z M 223.44828 115.86207 h 16.55172 v 8.27586 h -16.55172 z M 8.27586 124.13793 h 16.55172 v 8.27586 h -16.55172 z M 33.10345 124.13793 h 16.55172 v 8.27586 h -16.55172 z M 66.20690 124.13793 h 16.55172 v 8.27586 h -16.55172 z M 91.03448 124.13793 h 16.55172 v 8.27586 h -16.55172 z M 124.13793 124.13793 h 24.82759 v 8.27586 h -24.82759 z M 165.51724 124.13793 h 8.27586 v 8.27586 h -8.27586 z M 182.06897 124.13793 h 16.55172 v 8.27586 h -16.55172 z M 206.89655 124.13793 h 8.27586 v 8.27586 h -8.27586 z M 223.44828 124.13793 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 132.41379 h 16.55172 v 8.27586 h -16.55172 z M 24.82759 132.41379 h 33.10345 v 8.27586 h -33.10345 z M 66.20690 132.41379 h 41.37931 v 8.27586 h -41.37931 z M 124.13793 132.41379 h 24.82759 v 8.27586 h -24.82759 z M 157.24138 132.41379 h 16.55172 v 8.27586 h -16.55172 z M 182.06897 132.41379 h 8.27586 v 8.27586 h -8.27586 z M 206.89655 132.41379 h 8.27586 v 8.27586 h -8.27586 z M 223.44828 132.41379 h 16.55172 v 8.27586 h -16.55172 z M 8.27586 140.68966 h 24.82759 v 8.27586 h -24.82759 z M 91.03448 140.68966 h 8.27586 v 8.27586 h -8.27586 z M 107.58621 140.68966 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 140.68966 h 8.27586 v 8.27586 h -8.27586 z M 173.79310 140.68966 h 16.55172 v 8.27586 h -16.55172 z M 206.89655 140.68966 h 16.55172 v 8.27586 h -16.55172 z M 231.72414 140.68966 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 148.96552 h 8.27586 v 8.27586 h -8.27586 z M 33.10345 148.96552 h 33.10345 v 8.27586 h -33.10345 z M 91.03448 148.96552 h 16.55172 v 8.27586 h -16.55172 z M 115.86207 148.96552 h 8.27586 v 8.27586 h -8.27586 z M 148.96552 148.96552 h 8.27586 v 8.27586 h -8.27586 z M 173.79310 148.96552 h 8.27586 v 8.27586 h -8.27586 z M 190.34483 148.96552 h 16.55172 v 8.27586 h -16.55172 z M 223.44828 148.96552 h 16.55172 v 8.27586 h -16.55172 z M 8.27586 157.24138 h 24.82759 v 8.27586 h -24.82759 z M 57.93103 157.24138 h 16.55172 v 8.27586 h -16.55172 z M 91.03448 157.24138 h 8.27586 v 8.27586 h -8.27586 z M 107.58621 157.24138 h 24.82759 v 8.27586 h -24.82759 z M 140.68966 157.24138 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 157.24138 h 8.27586 v 8.27586 h -8.27586 z M 190.34483 157.24138 h 8.27586 v 8.27586 h -8.27586 z M 206.89655 157.24138 h 8.27586 v 8.27586 h -8.27586 z M 223.44828 157.24138 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 165.51724 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 165.51724 h 41.37931 v 8.27586 h -41.37931 z M 66.20690 165.51724 h 8.27586 v 8.27586 h -8.27586 z M 99.31034 165.51724 h 8.27586 v 8.27586 h -8.27586 z M 115.86207 165.51724 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 165.51724 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 165.51724 h 41.37931 v 8.27586 h -41.37931 z M 66.20690 173.79310 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 173.79310 h 24.82759 v 8.27586 h -24.82759 z M 115.86207 173.79310 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 173.79310 h 8.27586 v 8.27586 h -8.27586 z M 165.51724 173.79310 h 8.27586 v 8.27586 h -8.27586 z M 198.62069 173.79310 h 8.27586 v 8.27586 h -8.27586 z M 215.17241 173.79310 h 24.82759 v 8.27586 h -24.82759 z M 0.00000 182.06897 h 57.93103 v 8.27586 h -57.93103 z M 74.48276 182.06897 h 41.37931 v 8.27586 h -41.37931 z M 140.68966 182.06897 h 8.27586 v 8.27586 h -8.27586 z M 157.24138 182.06897 h 16.55172 v 8.27586 h -16.55172 z M 182.06897 182.06897 h 8.27586 v 8.27586 h -8.27586 z M 198.62069 182.06897 h 16.55172 v 8.27586 h -16.55172 z M 223.44828 182.06897 h 16.55172 v 8.27586 h -16.55172 z M 0.00000 190.34483 h 8.27586 v 8.27586 h -8.27586 z M 49.65517 190.34483 h 8.27586 v 8.27586 h -8.27586 z M 74.48276 190.34483 h 8.27586 v 8.27586 h -8.27586 z M 91.03448 190.34483 h 16.55172 v 8.27586 h -16.55172 z M 132.41379 190.34483 h 41.37931 v 8.27586 h -41.37931 z M 198.62069 190.34483 h 16.55172 v 8.27586 h -16.55172 z M 231.72414 190.34483 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 198.62069 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 198.62069 h 24.82759 v 8.27586 h -24.82759 z M 49.65517 198.62069 h 8.27586 v 8.27586 h -8.27586 z M 66.20690 198.62069 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 198.62069 h 8.27586 v 8.27586 h -8.27586 z M 140.68966 198.62069 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 198.62069 h 41.37931 v 8.27586 h -41.37931 z M 231.72414 198.62069 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 206.89655 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 206.89655 h 24.82759 v 8.27586 h -24.82759 z M 49.65517 206.89655 h 8.27586 v 8.27586 h -8.27586 z M 74.48276 206.89655 h 16.55172 v 8.27586 h -16.55172 z M 132.41379 206.89655 h 8.27586 v 8.27586 h -8.27586 z M 173.79310 206.89655 h 8.27586 v 8.27586 h -8.27586 z M 190.34483 206.89655 h 16.55172 v 8.27586 h -16.55172 z M 215.17241 206.89655 h 24.82759 v 8.27586 h -24.82759 z M 0.00000 215.17241 h 8.27586 v 8.27586 h -8.27586 z M 16.55172 215.17241 h 24.82759 v 8.27586 h -24.82759 z M 49.65517 215.17241 h 8.27586 v 8.27586 h -8.27586 z M 66.20690 215.17241 h 24.82759 v 8.27586 h -24.82759 z M 99.31034 215.17241 h 8.27586 v 8.27586 h -8.27586 z M 115.86207 215.17241 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 215.17241 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 215.17241 h 16.55172 v 8.27586 h -16.55172 z M 190.34483 215.17241 h 24.82759 v 8.27586 h -24.82759 z M 231.72414 215.17241 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 223.44828 h 8.27586 v 8.27586 h -8.27586 z M 49.65517 223.44828 h 8.27586 v 8.27586 h -8.27586 z M 74.48276 223.44828 h 41.37931 v 8.27586 h -41.37931 z M 140.68966 223.44828 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 223.44828 h 16.55172 v 8.27586 h -16.55172 z M 223.44828 223.44828 h 8.27586 v 8.27586 h -8.27586 z M 0.00000 231.72414 h 57.93103 v 8.27586 h -57.93103 z M 66.20690 231.72414 h 8.27586 v 8.27586 h -8.27586 z M 82.75862 231.72414 h 8.27586 v 8.27586 h -8.27586 z M 132.41379 231.72414 h 16.55172 v 8.27586 h -16.55172 z M 165.51724 231.72414 h 33.10345 v 8.27586 h -33.10345 z M 223.44828 231.72414 h 16.55172 v 8.27586 h -16.55172 z " fill="#000"/></svg></div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">Built in Lusaka by Wolf Nexus.</div></footer>
+<footer><div class="wrap">
+  <p>Built in Lusaka by Wolf Nexus.</p>
+  <p>The people, plots and payments on this page are made up. Photos, cropped and resized: <a href="https://www.flickr.com/photos/88824995@N00/2107624809">Living A</a> by aforero, <a href="https://www.flickr.com/photos/88824995@N00/2107624813">Living B</a> by aforero, <a href="https://www.flickr.com/photos/88824995@N00/2107624793">Bedroom</a> by aforero, <a href="https://www.flickr.com/photos/36972190@N06/9676210491">Campus accommodations</a> by Les Roches, <a href="https://www.flickr.com/photos/36972190@N06/9679444332">and another</a> by Les Roches, <a href="https://www.flickr.com/photos/7174132@N05/3435988774">Kitchen 2</a> by Jess Pac, <a href="https://www.flickr.com/photos/68932647@N00/5833123510">Leaky Valve</a> by Tim Sheerman-Chase (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</p>
+</div></footer>
 
-<script>
-  // Names the version actually on offer, so the page never needs editing for a
-  // release. Any failure leaves the fixed line above in place.
-  (function () {
-    var meta = document.getElementById('meta');
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-      meta.textContent = 'Bwalo is Android only for now, so this file will not open on an iPhone.';
-      return;
-    }
-    fetch('https://api.github.com/repos/Maakas-117/bwalo/releases/latest')
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) {
-        var apk = d.assets.filter(function (a) { return a.name === 'bwalo.apk'; })[0];
-        if (!apk) return;
-        meta.textContent = 'Free test version ' + d.tag_name.replace(/^v/, '').split('-')[0] +
-          ', ' + Math.round(apk.size / 1e6) + ' MB, updated ' +
-          new Date(d.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-      })
-      .catch(function () {});
-  })();
-</script>
+<script src="page.js"></script>
 </body>
 </html>
